@@ -7,7 +7,9 @@ from pathlib import Path
 from typing import Any
 
 import anthropic
+import boto3
 import httpx
+import redshift_connector
 
 
 class BaseAgent:
@@ -63,6 +65,37 @@ class BaseAgent:
             }]
         }
         httpx.post(webhook, json=payload)
+
+    def redshift_query(self, sql: str) -> list[dict]:
+        """
+        Run a SQL query against Cleo's Redshift using IAM role assumption.
+        Requires an active AWS SSO session:
+            aws sso login --profile DataScientist-878877078763
+        """
+        session = boto3.Session(profile_name="DataScientist-878877078763")
+        sts = session.client("sts")
+        assumed = sts.assume_role(
+            RoleArn="arn:aws:iam::878877078763:role/admins/exploration/DataScientist",
+            RoleSessionName=f"credit-agent-{self.name}",
+        )
+        creds = assumed["Credentials"]
+        conn = redshift_connector.connect(
+            iam=True,
+            host="cleo-production-redshift.cdeo52gmemam.us-east-1.redshift.amazonaws.com",
+            port=5439,
+            database="cleo",
+            db_user="data_scientists",
+            access_key_id=creds["AccessKeyId"],
+            secret_access_key=creds["SecretAccessKey"],
+            session_token=creds["SessionToken"],
+            region="us-east-1",
+        )
+        cursor = conn.cursor()
+        cursor.execute(sql)
+        cols = [d[0] for d in cursor.description]
+        rows = [dict(zip(cols, row)) for row in cursor.fetchall()]
+        conn.close()
+        return rows
 
     def run(self) -> dict:
         raise NotImplementedError
