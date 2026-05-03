@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "cco_synthesis": {
+      "cron": "0 6 * * *",
+      "description": "Daily CCO brief — runs after all Tier-2 agents complete",
+      "depends_on": ["portfolio_tier1", "regulatory_tier1", "macro_tier1"]
+    },
+    "portfolio": {
+      "delinquency_monitor":     { "cron": "0 * * * *",    "description": "Hourly DPD buckets and roll rates" },
+      "vintage_cohort_analyst":  { "cron": "0 2 * * *",    "description": "Daily vintage loss curve update" },
+      "yield_nim_tracker":       { "cron": "0 2 * * *",    "description": "Daily NIM and prepayment speeds" },
+      "loss_forecasting":        { "cron": "0 3 * * 1",    "description": "Weekly 3/6/12-month loss forecast" },
+      "concentration_risk":      { "cron": "0 3 * * 3",    "description": "Weekly concentration flag report" }
+    },
+    "regulatory": {
+      "regulatory_radar":        { "cron": "0 1 * * *",    "description": "Daily sweep of CFPB/OCC/FDIC/Federal Register" },
+      "enforcement_watcher":     { "cron": "0 1 * * *",    "description": "Daily peer enforcement action monitoring" },
+      "policy_gap_analyser":     { "cron": "0 3 * * 2",    "description": "Weekly internal policy vs new rules diff" },
+      "fair_lending_monitor":    { "cron": "0 4 1 * *",    "description": "Monthly HMDA-style disparate impact" },
+      "model_risk_compliance":   { "cron": "0 4 1 */3 *",  "description": "Quarterly model inventory review" }
+    },
+    "macro": {
+      "rate_environment_agent":      { "cron": "0 0 * * *",    "description": "Daily rate curve and cost-of-funds" },
+      "economic_signal_agent":       { "cron": "0 0 * * 1",    "description": "Weekly BLS/BEA/FRED macro scorecard" },
+      "competitive_intelligence":    { "cron": "0 0 * * 2",    "description": "Weekly peer lender credit moves" },
+      "consumer_stress_indicator":   { "cron": "0 0 * * 3",    "description": "Weekly consumer stress composite" },
+      "bureau_trend_monitor":        { "cron": "0 4 5 * *",    "description": "Monthly bureau industry trend report" }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "escalation_channels": {
+    "slack_webhook_env": "SLACK_WEBHOOK_URL",
+    "email_env": "ESCALATION_EMAIL"
+  },
+  "rules": [
+    {
+      "id": "dpd90_spike",
+      "description": "90+ DPD rate spikes >20% month-over-month",
+      "severity": "critical",
+      "action": "escalate_immediately",
+      "notify": ["cco", "cro", "cfo"],
+      "halt_autonomous_actions": ["underwriting_tightening"]
+    },
+    {
+      "id": "named_enforcement_action",
+      "description": "Regulatory enforcement action names the firm",
+      "severity": "critical",
+      "action": "escalate_immediately",
+      "notify": ["cco", "general_counsel", "ceo"],
+      "halt_autonomous_actions": ["all"]
+    },
+    {
+      "id": "expired_model_validation",
+      "description": "Model validation has expired per SR 11-7 schedule",
+      "severity": "high",
+      "action": "escalate_immediately",
+      "notify": ["cco", "model_risk_committee"],
+      "halt_autonomous_actions": ["scorecard_changes"]
+    },
+    {
+      "id": "reserve_inadequacy",
+      "description": "CECL reserve coverage falls below minimum threshold",
+      "severity": "high",
+      "action": "draft_and_approve",
+      "notify": ["cco", "cfo"],
+      "halt_autonomous_actions": []
+    },
+    {
+      "id": "disparate_impact",
+      "description": "Fair lending disparate impact ratio below 80% rule",
+      "severity": "high",
+      "action": "escalate_immediately",
+      "notify": ["cco", "general_counsel", "compliance_officer"],
+      "halt_autonomous_actions": ["underwriting_changes"]
+    }
+  ]
+}

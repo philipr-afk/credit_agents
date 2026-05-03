@@ -1,0 +1,39 @@
+{
+  "portfolio": {
+    "delinquency": {
+      "dpd30_rate_warn":        0.04,
+      "dpd30_rate_critical":    0.06,
+      "dpd90_rate_warn":        0.015,
+      "dpd90_rate_critical":    0.025,
+      "mom_spike_escalate":     0.20,
+      "roll_rate_warn":         0.35
+    },
+    "loss": {
+      "ncl_rate_warn":          0.06,
+      "ncl_rate_critical":      0.09,
+      "reserve_coverage_min":   1.20,
+      "vintage_deviation_warn": 0.15
+    },
+    "concentration": {
+      "single_state_max":       0.25,
+      "single_employer_max":    0.05,
+      "single_channel_max":     0.40
+    },
+    "underwriting": {
+      "auto_tighten_max_pts":   5,
+      "auto_loosen_max_pts":    3
+    }
+  },
+  "regulatory": {
+    "impact_score_escalate":    8,
+    "gap_severity_escalate":    "critical",
+    "disparate_impact_ratio_warn": 0.80
+  },
+  "macro": {
+    "unemployment_rate_warn":   0.06,
+    "unemployment_rate_critical": 0.08,
+    "consumer_stress_score_warn": 65,
+    "consumer_stress_score_critical": 80,
+    "real_wage_growth_floor":   -0.01
+  }
+}
